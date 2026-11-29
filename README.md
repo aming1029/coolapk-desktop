@@ -6,6 +6,13 @@
 
 <p align="center">基于 Tauri 2 + Vue 3 + Rust 的第三方酷安桌面客户端</p>
 
+<p align="center">
+  <a href="https://github.com/aming1029/coolapk-desktop/releases/latest"><img alt="最新版本" src="https://img.shields.io/github/v/release/aming1029/coolapk-desktop?label=release&color=16b8a6"></a>
+  <a href="LICENSE"><img alt="许可证" src="https://img.shields.io/github/license/aming1029/coolapk-desktop?color=16b8a6"></a>
+  <img alt="平台" src="https://img.shields.io/badge/platform-Windows%2010%2F11%20x64-0078D6">
+  <img alt="技术栈" src="https://img.shields.io/badge/Tauri%202-Vue%203%20%C2%B7%20Rust-24C8DB">
+</p>
+
 > [!IMPORTANT]
 > 本项目是社区维护的非官方客户端，与酷安官方及深圳酷安网络科技有限公司无隶属、授权或合作关系。
 > 酷安名称、Logo 及相关商标归其权利人所有。
@@ -59,6 +66,13 @@
 - 安装包未做代码签名，首次运行出现 SmartScreen 提示属正常现象，可点「更多信息 → 仍要运行」
 - 每个 Release 附件都带 `SHA256SUMS.txt`，可用于校验下载完整性
 
+### 自动更新说明
+
+- 安装版与单文件便携版内置更新检查：在「设置 → 关于酷安」或点侧栏底部的更新按钮，即可检测并下载最新版；安装版更新下载 `*_x64-setup.exe`，便携版下载 `*_x64-portable.exe`，下载后按提示重启完成替换
+- 更新渠道分「稳定版 / 测试版」，在「设置 → 启动」中切换；稳定渠道只接收正式版，测试渠道可同时接收正式版与测试版
+- 版本比较只认 GitHub 上「最新正式发布」：只要新版本高于当前版本且带对应产物，就会被识别并提示更新
+- zip 便携包不含自动更新，更新时直接下载新包解压替换即可，务必保留同目录的 `WebView2Loader.dll`
+
 ## 界面截图
 
 ![首页](docs/screenshots/%E9%A6%96%E9%A1%B5.png)
@@ -97,15 +111,15 @@
 
 ## 版本与更新
 
-当前稳定版：**2.0.2**
+当前稳定版：**2.0.3**
 
 | 版本 | 主要内容 |
 | --- | --- |
+| 2.0.3 | 修复切换深色主题时整页黑屏/灰屏：`:global` 选择器被截断导致 `filter` 命中 `<html>`，现已收回括号内修正 |
 | 2.0.2 | 修复便携版自动更新缺少 `WebView2Loader.dll` 导致的静默失败；打包脚本额外产出单文件便携版 |
-| 2.0.1 | 修复 Win10 白屏（旧 WebView2 缺少 `findLastIndex`、启动阶段阻塞、缺少启动提示）；首页接口异常时降级热榜并可重试 |
-| 2.0.0 | 首个稳定版 |
 
 - 完整更新说明见 [Releases](https://github.com/aming1029/coolapk-desktop/releases)
+- 更早的 2.0.0 / 2.0.1 已从 Releases 下线，历史说明见 Git 提交记录
 - 应用内「设置 → 关于酷安」以及侧边栏底部的更新按钮都可以检查更新
 
 ## 技术栈
